@@ -50,13 +50,11 @@ For the sake of simplicity, only one file with variables that define the infrast
 **terraform.tfvars**
 
 module = [
-
     {
         name = "mymodule_1"
         purpose = "Provisioning of two Ubuntu VMs"
         description = "A text that describes the module"
     },
-   
     {
         deploy_target = "resourcegroups"
 
@@ -83,9 +81,7 @@ module = [
                 resourcegroup_name ="rsg_number_1"
             }
         ]
-
     },
-
     {
         deploy_target = "subnets"
 
@@ -95,10 +91,9 @@ module = [
                 resourcegroup_name = "rsg_number_1"
                 virtualnetwork_name = "myvnet"
                 address_prefix = "10.0.2.0/24"
-            },
+            }
         ]
     },
-
     {
         deploy_target = "network_interfaces"
 
@@ -113,8 +108,6 @@ module = [
                 }
             }   
         ]
-    
-
         definitions = [
             {
                 name = "interface1"
@@ -126,9 +119,7 @@ module = [
             }
         ]
     },
-
     {
-
         deploy_target = "virtual_machines"
 
         definitions = [
@@ -183,9 +174,5 @@ module = [
     }
 ]
 ```
-The structure is very simple. A `deployorder` list must be defined within the file, which enables Terraform to evaluate which resources are to be generated in which order. There is no point in creating a storage account, for example, if the resource group for it does not yet exist.
-The other elements within the file are lists that contain maps as elements. A list is delimited with [] and a map with {}.
-
-
-
-
+The structure is very simple. The order of deployment is given through the position of the resource element to be deployed in the list. This enables Terraform to evaluate which resources are to be generated in which order. There is no point in creating a storage account, for example, if the resource group for it does not yet exist.
+In the above example lists are delimited with [] and a maps with {}.
