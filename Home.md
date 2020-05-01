@@ -47,7 +47,7 @@ The Pipeline template which is added in the repository under `/azuredevops/curre
 For the sake of simplicity, only one file with variables that define the infrastructure code is defined in each module, namely terraform.tfvars. Only supported keywords can be part of the file, since Terraform needs in a resource template these keywords. The keywords are specific to AstDep and are explained on other Wiki pages. 
 
 ```
-terraform.tfvars
+**terraform.tfvars**
 
 module = [
 
