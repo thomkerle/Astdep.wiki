@@ -69,7 +69,6 @@ module = [
             }
         ]
     },
-
     {
         deploy_target = "virtualnetworks"
 
